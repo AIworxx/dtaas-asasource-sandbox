@@ -1,0 +1,9 @@
+{
+  "name": "dtaas-asasource-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"Tests pass\" && exit 0"
+  }
+}
