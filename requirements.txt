@@ -1,0 +1,7 @@
+# DTaaS Sandbox — Python dependencies
+
+# Microsoft Research: RL-based sidecar optimizer for AI agents
+agentlightning
+
+# Microsoft Research: LLM-powered multi-agent simulation
+tinytroupe
