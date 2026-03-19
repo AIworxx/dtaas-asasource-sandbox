@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "start": "node src/index.js",
-    "test": "echo \"Tests pass\" && exit 0"
+    "test": "node tests/hello.test.js"
   }
 }
