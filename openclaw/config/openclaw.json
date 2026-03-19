@@ -1,0 +1,91 @@
+{
+  "_comment": "OpenClaw config for michaels-mac-mini-1 — persistent OAuth for Claude/GPT/Gemini + Discord",
+  "_version": "2026-03-19",
+
+  "server": {
+    "bind": "loopback",
+    "port": 18789
+  },
+
+  "discovery": {
+    "mdns": { "mode": "off" }
+  },
+
+  "sessions": {
+    "scope": "per-channel-peer",
+    "persistTokens": true,
+    "tokenStorePath": "~/.openclaw/tokens"
+  },
+
+  "models": {
+    "primary": "anthropic/claude-sonnet-4-6",
+    "fallback": [
+      "openai/gpt-4o",
+      "google/gemini-2.5-flash"
+    ],
+    "providers": {
+      "anthropic": {
+        "authMethod": "oauth",
+        "tokenPersist": true,
+        "tokenRefreshWindow": 300,
+        "setupTokenPath": "~/.claude/.credentials"
+      },
+      "openai": {
+        "authMethod": "oauth",
+        "tokenPersist": true,
+        "tokenStorePath": "~/.openclaw/tokens/openai.json",
+        "scopes": ["model.request", "chat.completions"]
+      },
+      "google": {
+        "authMethod": "oauth2",
+        "tokenPersist": true,
+        "tokenStorePath": "~/.openclaw/tokens/google.json",
+        "scopes": [
+          "https://www.googleapis.com/auth/generative-language",
+          "https://www.googleapis.com/auth/cloud-platform"
+        ],
+        "credentialsPath": "~/.openclaw/google-credentials.json"
+      }
+    }
+  },
+
+  "tools": {
+    "denylist": [],
+    "allowlist": "__all__",
+    "perAgentAccess": {
+      "anthropic": {
+        "enabled": true,
+        "allowTools": "__all__"
+      },
+      "openai": {
+        "enabled": true,
+        "allowTools": "__all__"
+      },
+      "google": {
+        "enabled": true,
+        "allowTools": "__all__"
+      }
+    }
+  },
+
+  "integrations": {
+    "discord": {
+      "enabled": true,
+      "botTokenEnvVar": "DISCORD_BOT_TOKEN",
+      "guildIdEnvVar": "DISCORD_GUILD_ID",
+      "agentChannelEnvVar": "DISCORD_AGENT_CHANNEL_ID",
+      "twoWay": true,
+      "pollIntervalMs": 2000,
+      "webhookEnvVar": "DISCORD_WEBHOOK_URL",
+      "allowedChannels": "__env:DISCORD_ALLOWED_CHANNELS__"
+    }
+  },
+
+  "agentComms": {
+    "enabled": true,
+    "transport": "discord",
+    "retryOnFail": true,
+    "retryDelayMs": 5000,
+    "maxRetries": 3
+  }
+}

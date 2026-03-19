@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node src/index.js",
-    "test": "echo \"Tests pass\" && exit 0"
+    "openclaw": "node openclaw/gateway.js",
+    "test": "node tests/openclaw.test.js"
   }
 }

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  OpenClaw Gateway — macOS LaunchAgent (per-user, starts on login, restarts on exit)
+
+  Install:
+    cp com.openclaw.gateway.plist ~/Library/LaunchAgents/
+    launchctl load -w ~/Library/LaunchAgents/com.openclaw.gateway.plist
+
+  Reload after config change:
+    launchctl kickstart -k gui/$(id -u)/com.openclaw.gateway
+
+  Unload:
+    launchctl unload ~/Library/LaunchAgents/com.openclaw.gateway.plist
+
+  View logs:
+    tail -f ~/Library/Logs/openclaw/gateway.log
+    tail -f ~/Library/Logs/openclaw/gateway.err
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.openclaw.gateway</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/node</string>
+    <string>/Users/michaelrlee01/openclaw/gateway.js</string>
+  </array>
+
+  <!-- Working directory: openclaw install path -->
+  <key>WorkingDirectory</key>
+  <string>/Users/michaelrlee01/openclaw</string>
+
+  <!-- Load environment from file -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/michaelrlee01</string>
+    <key>NODE_ENV</key>
+    <string>production</string>
+    <key>OPENCLAW_CONFIG</key>
+    <string>/Users/michaelrlee01/.openclaw/openclaw.json</string>
+  </dict>
+
+  <!-- Restart on crash -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>Crashed</key>
+    <true/>
+  </dict>
+
+  <!-- Throttle rapid restarts -->
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <!-- Run at login -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Log output -->
+  <key>StandardOutPath</key>
+  <string>/Users/michaelrlee01/Library/Logs/openclaw/gateway.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/michaelrlee01/Library/Logs/openclaw/gateway.err</string>
+
+  <!-- Process group for clean shutdown -->
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>
